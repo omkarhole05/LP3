@@ -1,0 +1,28 @@
+def print_board(board):
+    for row in board:
+        print(row)
+
+def is_safe(board, r, c, n):
+    for i in range(r):
+        if board[i][c] == 1 or (c - r + i >= 0 and board[i][c - r + i] == 1) or (c + r - i < n and board[i][c + r - i] == 1):
+            return False
+    return True
+
+def solve(board, r, n):
+    if r == n:
+        print("\nFinal N-Queen Matrix:")
+        print_board(board)
+        return True
+    for c in range(n):
+        if is_safe(board, r, c, n):
+            board[r][c] = 1
+            if solve(board, r + 1, n):
+                return True
+            board[r][c] = 0
+    return False
+
+n = int(input("Enter N (size of board): "))
+board = [[0]*n for _ in range(n)]
+board[0][1] = 1
+if not solve(board, 1, n):
+    print("No solution exists")

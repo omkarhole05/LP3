@@ -1,0 +1,26 @@
+import heapq
+def huffman(chars, freqs):
+    heap = [(f, c) for c, f in zip(chars, freqs)]
+    heapq.heapify(heap)
+    while len(heap) > 1:
+        f1, s1 = heapq.heappop(heap)
+        f2, s2 = heapq.heappop(heap)
+        heapq.heappush(heap, (f1 + f2, (s1, s2)))
+    return heap[0][1]
+
+def get_codes(node, prefix="", codes=None):
+    if codes is None: codes = {}
+    if not isinstance(node, tuple):
+        codes[node] = prefix or "0"
+        return codes
+    get_codes(node[0], prefix + "0", codes)
+    get_codes(node[1], prefix + "1", codes)
+    return codes
+
+    
+chars = ['a','b','c','d','e','f']; freqs = [5,9,12,13,16,45]
+root = huffman(chars, freqs)
+codes = get_codes(root)
+print("Huffman Codes:")
+for ch in chars:
+    print(f"{ch}: {codes[ch]}")
